@@ -13,7 +13,7 @@ data class Transaction(
     val description: String,
     val merchantName: String?,
     val category: String,
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @param:JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     val timestamp: LocalDateTime,
     val status: TransactionStatus,
     val reference: String,
