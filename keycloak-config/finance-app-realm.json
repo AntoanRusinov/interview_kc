@@ -1,0 +1,155 @@
+{
+  "realm": "finance-app",
+  "enabled": true,
+  "displayName": "Finance Application",
+  "accessTokenLifespan": 300,
+  "refreshTokenMaxReuse": 0,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "accessCodeLifespan": 60,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "rememberMe": false,
+  "verifyEmail": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "default-roles-finance-app",
+        "description": "Default roles for finance-app",
+        "composite": true,
+        "composites": {
+          "realm": ["offline_access", "uma_authorization"]
+        }
+      },
+      {
+        "name": "offline_access",
+        "description": "Offline access",
+        "composite": false
+      },
+      {
+        "name": "uma_authorization", 
+        "description": "UMA authorization",
+        "composite": false
+      },
+      {
+        "name": "finance-user",
+        "description": "Can access finance data",
+        "composite": false
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "testuser",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Test",
+      "lastName": "User", 
+      "email": "test@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "testpass123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-finance-app", "finance-user"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "finance-client",
+      "name": "Finance Application Client",
+      "description": "Client for Finance Application with JWT assertion",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://localhost:3000/callback",
+        "http://localhost:8081/token",
+        "http://localhost:8081/callback", 
+        "https://oauth.pstmn.io/v1/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8081",
+        "https://oauth.pstmn.io",
+        "http://localhost:3000"
+      ],
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "token.endpoint.auth.signing.alg": "RS256",
+        "use.jwks.url": "false",
+        "jwt.credential.certificate": "MIIDEzCCAfugAwIBAgIUXeV1qRISFALJEn6d5xH+9H7OosgwDQYJKoZIhvcNAQELBQAwGTEXMBUGA1UEAwwOZmluYW5jZS1jbGllbnQwHhcNMjUwOTIwMTUxMjM3WhcNMjYwOTIwMTUxMjM3WjAZMRcwFQYDVQQDDA5maW5hbmNlLWNsaWVudDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMk/1uSS0Bvi9FRah+ptZvXR6SSetwbzg48gnH1JcbA7fa8S6uQr7uTA8knlic6LebSj7gpP+u1ao7ity7cfuF5TBzKhj8JicHjarLW64ODAen4rQzFEBbHJGmBvaaIjtKwWeNyOz/3QuoPjaG0rsqwTJmbNucjXJaqPoiYJkakKcfY8hrJ1xhF8YQpEgKQS002ezOkID9SGU+01tmztYSyvJaiJezoj/8Csgw4MQ1raAb2qFZv2fHs69Ctrkl6SqHxNDc8PZs4p0VuGo8KTSutLhv+Xvn5kSdivXAC3iJPn5TX2e4etqni9M95mjjcliCmGuEZzlGji0ghtYnxa1EcCAwEAAaNTMFEwHQYDVR0OBBYEFD0QnQ2GxhcVfCmrEWeMYlD2oGYxMB8GA1UdIwQYMBaAFD0QnQ2GxhcVfCmrEWeMYlD2oGYxMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAAwGlPb+tPVGPIy2Ohmd7hZWnzVu/cBhM5Bo4II7bm2Qdv5MADPJoAP209oper+i3lRVFX3Qpc/RQF+oFgEvUYf271vjZv492NOUjtuxLQk6YqAh68lQMLl2aOPkJsue+sXhCQK8uUSsuH4JWXQ+nq1XDNbyOmqqVCItW1m/qxJdWtxNLA3uwpgVx1DT5onsR6RVf6tA+Q/4VlViF5qmuaIWi/u9PwTQTul0DT8Fi69/bF4JY6e2cmOzT+5YuJZteV+XwQL4aY+NnEy3ZYU8bkc/Wd55R/peU6pP9xaKhhxF0ZytJxumKPg88lrjvtKXDvMOpg5/skeTGKvMQmf3nd0="
+      },
+      "fullScopeAllowed": true,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr", 
+        "roles",
+        "profile",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone", 
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "clientId": "finance-api-server",
+      "name": "Finance API Resource Server", 
+      "description": "Resource server for Finance API",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "webOrigins": ["http://localhost:8082"],
+      "fullScopeAllowed": true
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "finance-api",
+      "description": "Access to finance API",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    }
+  ],
+  "defaultDefaultClientScopes": [
+    "profile",
+    "email",
+    "roles",
+    "web-origins",
+    "acr"
+  ],
+  "browserSecurityHeaders": {
+    "contentSecurityPolicyReportOnly": "",
+    "xContentTypeOptions": "nosniff",
+    "xFrameOptions": "SAMEORIGIN",
+    "xXSSProtection": "1; mode=block"
+  },
+  "browserFlow": "browser",
+  "directGrantFlow": "direct grant", 
+  "clientAuthenticationFlow": "clients"
+}

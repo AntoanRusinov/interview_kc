@@ -1,0 +1,16 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "use": "sig", 
+      "kid": "finance-client-key",
+      "n": "yT_W5JLQG-L0VFqH6m1m9dHpJJ63BvODjyCcfUlxsDt9rxLq5Cvu5MDySeWJzot5tKPuCk_67Vqj
+uK3Ltx-4XlMHMqGPwmJweNqstbrg4MB6fitDMUQFsckaYG9poiO0rBZ43I7P_dC6g-NobSuyrBMm
+Zs25yNclqo-iJgmRqQpx9jyGsnXGEXxhCkSApBLTTZ7M6QgP1IZT7TW2bO1hLK8lqIl7OiP_wKyD
+DgxDWtoBvaoVm_Z8ezr0K2uSXpKofE0Nzw9mzinRW4ajwpNK60uG_5e-fmRJ2K9cALeIk-flNfZ7
+h62qeL0z3maONyWIKYa4RnOUaOLSCG1ifFrURw",
+      "e": "AQAB",
+      "alg": "RS256"
+    }
+  ]
+}
